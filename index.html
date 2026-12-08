@@ -80,7 +80,8 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .verd>div{padding:16px 20px}.verd>div+div{border-left:1px solid var(--rule)}.verd b{display:block}
 .plan{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
 .plan label.t{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);margin-bottom:6px;cursor:pointer;min-height:44px;background:#fff}
-.plan input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--dark)}
+.plan label.t.on{background:var(--tint);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
+.plan input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--c,var(--dark))}
 .plan select{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--dark);background:#fff;max-width:100%}
 .tag{display:inline-block;padding:0 8px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
 .pan{position:sticky;top:80px;border:2px solid var(--dark);padding:18px 20px;background:#fff}
@@ -156,7 +157,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 <section class="hero" id="accueil"><div class="wrap">
 <div style="flex:999 1 440px">
 <h1>La triangulation des traces d'apprentissage</h1>
-<p style="font-size:20px;line-height:1.5">Observer, converser et faire produire : trois sources qui se croisent pour fonder le jugement professionnel de l'enseignant au 1er cycle du secondaire.</p>
+<p style="font-size:20px;line-height:1.5">Observer, converser et faire produire : des traces qui se croisent pour fonder le jugement professionnel de l'enseignant au 1er cycle du secondaire.</p>
 <p>L'enseignant la pratique en classe. La direction et le conseiller pédagogique en créent les conditions. Personne ne triangule seul.</p>
 <p class="note"><b>Pas à tous et pas tout de suite.</b> L'évaluation autrement s'intègre graduellement et respecte le cheminement de chaque enseignant.</p>
 <p style="margin:0;font-weight:600;color:#fff">Choisissez une source dans le triangle pour commencer.</p>
@@ -429,12 +430,12 @@ const TR=[
 const vide=()=>({d:"geo",c:"",o:0,t:[]});
 let plan=store.get("ea-plan2",null);if(!plan||!Array.isArray(plan.t)||!OI[plan.d])plan=vide();
 $("#pDisc").innerHTML=DISC.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
-$("#pTraces").innerHTML=[0,1,2].map((s)=>`<h4 style="margin:14px 0 6px;color:${SRC[s][1]}">${SRC[s][0]}s</h4>`+TR.map(([k,t],i)=>k===s?`<label class="t"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")).join("");
+$("#pTraces").innerHTML=[0,1,2].map((s)=>`<h4 style="margin:14px 0 6px;color:${SRC[s][1]}">${SRC[s][0]}s</h4>`+TR.map(([k,t],i)=>k===s?`<label class="t" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")).join("");
 function renderPlan(){
   $("#pDisc").value=plan.d;$("#pCible").value=plan.c;
   $("#pOi").innerHTML=OI[plan.d].map((x,i)=>`<option value="${i}">${x}</option>`).join("");
   if(plan.o>=OI[plan.d].length)plan.o=0;$("#pOi").value=plan.o;
-  $$("#pTraces input").forEach((c)=>{c.checked=plan.t.includes(+c.dataset.i)});
+  $$("#pTraces input").forEach((c)=>{c.checked=plan.t.includes(+c.dataset.i);c.closest("label").classList.toggle("on",c.checked)});
   const cnt=[0,0,0];plan.t.forEach((i)=>cnt[TR[i][0]]++);
   $("#pMeter").innerHTML=cnt.map((c,i)=>`<div class="mrow" style="--c:${SRC[i][1]}"><span>${SRC[i][0]}s</span><span class="bar"><i style="width:${Math.min(c,3)/3*100}%"></i></span><b>${c}</b></div>`).join("");
   const k=cnt.filter(Boolean).length,tot=plan.t.length;let v,c;
