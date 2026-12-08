@@ -118,6 +118,13 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .pcol{background:var(--tint);border-top:8px solid var(--c);padding:14px 16px;font-size:16px}.pcol>b{display:block;color:var(--c);font-size:18px;margin-bottom:6px}
 .pcol.vide{background:#fff;border:2px dashed #a9a69e;border-top:8px solid var(--c)}.pcol p{margin:0}
 .lien{border:0;background:none;padding:0;text-decoration:underline;font-weight:600}
+.docs{margin-top:22px;padding-top:18px;border-top:2px solid var(--dark)}
+.docst{font:700 22px "Source Serif 4",Georgia,serif;margin:0 0 4px}
+.docsf{display:grid;grid-template-columns:minmax(0,260px) minmax(0,180px);gap:14px}
+.docsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.doc{border:1px solid var(--rule);border-top:6px solid var(--dark);background:var(--soft);padding:14px 16px;display:flex;flex-direction:column}
+.doc>b{font-size:18px}.doc p{margin:4px 0 0;font-size:16px}.doc .docb{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.docsf,.docsg{grid-template-columns:1fr}}
 @media(max-width:860px){.wlist,.pcols{grid-template-columns:1fr}.wsteps span{display:none}.wsteps button{justify-content:center}}
 /* cas */
 #cas{background:var(--soft)}
@@ -237,7 +244,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </div>
 
 <h3 class="h3" id="planificateur">Planifier ses trois traces pour une cible</h3>
-<p class="lede">Avancez une étape à la fois : la cible, puis chaque type de traces, puis votre portrait. Le plan reste dans ce navigateur et se copie en un clic.</p>
+<p class="lede">Avancez une étape à la fois : la cible, puis chaque type de traces, puis votre portrait. Le plan reste dans ce navigateur. À la dernière étape, vous téléchargez votre plan de triangulation et votre grille de consignation.</p>
 <div class="wiz">
 <ol class="wsteps" id="wSteps"></ol>
 <p class="wtally" id="wTally" aria-live="polite"></p>
@@ -253,8 +260,17 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 <div class="wstep" data-step="2"><h4>Étape 3 · Les conversations</h4><p>Que pourra-t-il vous expliquer? Cochez ce qui est réaliste pour cette tâche.</p><div class="wlist" id="pT1"></div></div>
 <div class="wstep" data-step="3"><h4>Étape 4 · Les productions</h4><p>Que pourra-t-il réaliser? Cochez ce qui est réaliste pour cette tâche.</p><div class="wlist" id="pT2"></div></div>
 <div class="wstep" data-step="4"><h4>Étape 5 · Votre portrait</h4><div id="pPortrait"></div>
-<p style="margin:16px 0 0"><button class="btn" id="pCopy">Copier le plan</button> <button class="btn alt" id="pReset">Recommencer</button></p>
-<p id="pMsg" style="font-size:15px;color:var(--mute);min-height:1.5em;margin:8px 0 0"></p></div>
+<div class="docs">
+<p class="docst">Vos documents à télécharger</p>
+<p style="margin:0 0 14px">Ils reprennent votre cible et vos traces. Ils sont conçus pour l'impression en noir et blanc.</p>
+<div class="docsf"><div class="pf"><label for="pGroupe">Groupe (facultatif)</label><input id="pGroupe" type="text" maxlength="20" placeholder="Exemple : 102"></div><div class="pf"><label for="pN">Nombre d'élèves</label><input id="pN" type="number" min="1" max="40" step="1" inputmode="numeric"></div></div>
+<div class="docsg">
+<div class="doc"><b>Plan de triangulation</b><p>Une page à remplir avant la tâche : la cible, les trois types de traces, l'organisation de la collecte et les décisions à prendre.</p><p class="docb"><button class="btn" data-dl="plan">Télécharger en PDF</button></p></div>
+<div class="doc"><b>Grille de consignation des traces</b><p>Une ligne par élève et une colonne par trace choisie. La version Excel propose A, V ou N dans chaque case et compte les résultats.</p><p class="docb"><button class="btn" data-dl="gpdf">Télécharger en PDF</button> <button class="btn" data-dl="gxlsx">Télécharger en Excel</button></p></div>
+</div>
+<p id="pMsg" role="status" style="font-size:15px;color:var(--mute);min-height:1.5em;margin:10px 0 0"></p>
+</div>
+<p style="margin:16px 0 0"><button class="btn alt" id="pReset">Recommencer</button></p></div>
 </div>
 <div class="wnav"><button class="btn alt" id="wPrev">← Précédent</button><button class="btn" id="wNext"></button></div>
 </div>
@@ -456,8 +472,9 @@ const TR=[
 [2,"Billet de sortie"],[2,"Organisateur graphique ou tableau"],[2,"Ligne du temps"],[2,"Croquis cartographique ou carte annotée"],[2,"Réponse courte à partir de documents"],[2,"Texte explicatif ou comparaison écrite"],[2,"Production multimodale (balado, vidéo ou publication)"],[2,"Maquette ou construction"],[2,"Cahier de l'élève ou carnet de traces"],[2,"Épreuve témoin en classe"],[2,"Examen écrit"]];
 const esc=(t)=>String(t).replace(/[&<>"']/g,(ch)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const STEPS=["La cible","Les observations","Les conversations","Les productions","Votre portrait"];
-const vide=()=>({d:"geo",c:"",o:0,t:[]});
+const vide=()=>({d:"geo",c:"",o:0,t:[],g:"",n:28});
 let plan=store.get("ea-plan2",null);if(!plan||!Array.isArray(plan.t)||!OI[plan.d])plan=vide();
+if(typeof plan.g!=="string")plan.g="";if(!(plan.n>=1&&plan.n<=40))plan.n=28;
 let step=0;
 $("#pDisc").innerHTML=DISC.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
 [0,1,2].forEach((s)=>{$("#pT"+s).innerHTML=TR.map(([k,t],i)=>k===s?`<label class="t" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")});
@@ -470,6 +487,8 @@ function bilan(cnt){
 }
 function renderPlan(){
   $("#pDisc").value=plan.d;if($("#pCible").value!==plan.c)$("#pCible").value=plan.c;
+  if($("#pGroupe").value!==plan.g)$("#pGroupe").value=plan.g;if(document.activeElement!==$("#pN"))$("#pN").value=plan.n;
+  $$("[data-dl^=g]").forEach((x)=>{x.disabled=!plan.t.length});
   $("#pOi").innerHTML=OI[plan.d].map((x,i)=>`<option value="${i}">${x}</option>`).join("");
   if(plan.o>=OI[plan.d].length)plan.o=0;$("#pOi").value=plan.o;
   $$(".wlist input").forEach((c)=>{c.checked=plan.t.includes(+c.dataset.i);c.closest("label").classList.toggle("on",c.checked)});
@@ -492,16 +511,189 @@ const go=(n)=>{step=Math.max(0,Math.min(4,n));$("#pMsg").textContent="";renderPl
 $(".wiz").addEventListener("click",(e)=>{const b=e.target.closest("[data-step]");if(b&&b.tagName==="BUTTON"){go(+b.dataset.step);return}
   if(e.target.closest("#wPrev"))go(step-1);else if(e.target.closest("#wNext"))go(step+1)});
 $(".wbody").addEventListener("change",(e)=>{const t=e.target;
+  if(t.id==="pN"){t.value=plan.n;return}
+  if(t.id==="pCible"||t.id==="pGroupe")return;
   if(t.matches(".wlist input")){const i=+t.dataset.i;plan.t=t.checked?[...plan.t,i]:plan.t.filter((x)=>x!==i)}
   else if(t.id==="pDisc"){plan.d=t.value;plan.o=0}
   else if(t.id==="pOi"){plan.o=+t.value}
   renderPlan()});
 $("#pCible").addEventListener("input",(e)=>{plan.c=e.target.value;store.set("ea-plan2",plan)});
+$("#pGroupe").addEventListener("input",(e)=>{plan.g=e.target.value;store.set("ea-plan2",plan)});
+$("#pN").addEventListener("input",(e)=>{const v=Math.round(+e.target.value);if(v>=1&&v<=40){plan.n=v;store.set("ea-plan2",plan)}});
 $("#pReset").addEventListener("click",()=>{plan=vide();go(0)});
-$("#pCopy").addEventListener("click",async()=>{
-  const txt=`Plan de triangulation\nDiscipline : ${DISC.find((x)=>x[0]===plan.d)[1]}\nCible d'apprentissage : ${plan.c||"(à écrire)"}\nCritère du cadre d'évaluation : utilisation appropriée de connaissances\nOpération intellectuelle observée : ${OI[plan.d][plan.o]}\n`+SRC.map((s,k)=>`${s[0]}s :\n`+(plan.t.filter((i)=>TR[i][0]===k).map((i)=>`- ${TR[i][1]}`).join("\n")||"- (à prévoir)")).join("\n");
-  try{await navigator.clipboard.writeText(txt);$("#pMsg").textContent="Plan copié dans le presse-papiers."}catch(e){$("#pMsg").textContent="La copie a été refusée par le navigateur."}
-});
+/* ---------- Documents à télécharger ---------- */
+const DOC_TY=["Observations","Conversations","Productions"],DOC_LT=["O","C","P"],DOC_SUB=["ce que je vois l'élève faire","ce que l'élève m'explique","ce que l'élève réalise"];
+const DOC_SITE="Évaluer autrement · Univers social · 1er cycle du secondaire";
+const DOC_URL="merciermathieu5.github.io/evaluer-autrement";
+function makePlanPdf(jsPDF,AT,d){
+  const doc=new jsPDF({unit:"pt",format:"letter"}),W=612,H=792,M=42,CW=W-2*M;
+  const by=(s)=>d.traces.filter((t)=>t.s===s).map((t)=>t.t);
+  const need=(h)=>{if(y+h>H-M-6){doc.addPage();y=M}};
+  let y=M;
+  doc.setDrawColor(0).setTextColor(0);
+  doc.setFont("times","bold").setFontSize(23).text("Plan de triangulation",M,y+17);
+  doc.setFont("helvetica","normal").setFontSize(9).text(DOC_SITE,W-M,y+17,{align:"right"});
+  doc.setLineWidth(2.2).line(M,y+27,W-M,y+27);y+=42;
+  /* identification */
+  const ids=[["Enseignante ou enseignant","",150],["Groupe",d.groupe||"",78],["Nombre d'élèves",d.n?String(d.n):"",72],["Tâche","",130]];
+  let x=M;ids.push(["Dates","",CW-ids.reduce((a,b)=>a+b[2]+10,0)]);
+  doc.setLineWidth(.7);
+  ids.forEach(([lab,val,w])=>{doc.setFont("helvetica","normal").setFontSize(7.5).setTextColor(70).text(lab,x,y);doc.setTextColor(0).setFontSize(10.5);if(val)doc.text(val,x,y+15);doc.line(x,y+19,x+w,y+19);x+=w+10});
+  y+=34;
+  const sec=(n,t,sub)=>{need(60);doc.setFont("times","bold").setFontSize(13.5).setTextColor(0).text(`${n}. ${t}`,M,y);if(sub){const tw=doc.getTextWidth(`${n}. ${t}`);doc.setFont("helvetica","normal").setFontSize(9).setTextColor(70).text(sub,M+tw+8,y);doc.setTextColor(0)}y+=10};
+  /* 1. cible */
+  sec(1,"La cible");
+  const rows=[["Discipline",d.disc],["Cible d'apprentissage",d.cible||"À écrire"],["Critère du cadre d'évaluation",d.crit],["Opération intellectuelle observée",d.oi]];
+  doc.setFontSize(10);
+  const rl=rows.map((r)=>doc.splitTextToSize(r[1],CW-190));
+  const bh=rl.reduce((a,l)=>a+l.length*12.5+7,0)+7;
+  doc.setLineWidth(1.2).rect(M,y,CW,bh);
+  let ry=y+16;
+  rows.forEach((r,i)=>{doc.setFont("helvetica","bold").setFontSize(9.5).text(r[0],M+10,ry);doc.setFont("helvetica",i===1?"bold":"normal").setFontSize(10).text(rl[i],M+180,ry);ry+=rl[i].length*12.5+7;if(i<rows.length-1){doc.setLineWidth(.4).setDrawColor(150).line(M+10,ry-12,W-M-10,ry-12);doc.setDrawColor(0)}});
+  y+=bh+15;
+  /* 2. triangle */
+  sec(2,"Les trois types de traces","Une trace de chaque type pour la même cible");
+  const bwT=280,bwB=250,gap=40;
+  const lines=(s,w)=>{doc.setFont("helvetica","normal").setFontSize(9.5);const l=by(s);return l.length?l.map((t)=>doc.splitTextToSize(t,w-30)):null};
+  const hOf=(ls)=>20+(ls?ls.reduce((a,l)=>a+l.length*11.5+4,0)+10:26);
+  const L=[lines(0,bwT),lines(1,bwB),lines(2,bwB)],hh=L.map(hOf);
+  need(hh[0]+gap+Math.max(hh[1],hh[2])+10);
+  const y0=y+4,y1=y0+hh[0]+gap,xT=(W-bwT)/2,xL=M,xR=W-M-bwB;
+  doc.setLineWidth(1).line(W/2,y0+hh[0],xL+bwB/2,y1).line(W/2,y0+hh[0],xR+bwB/2,y1).line(xL+bwB,y1+14,xR,y1+14);
+  const box=(s,bx,byy,w,ls,h)=>{
+    doc.setFillColor(255).rect(bx,byy,w,h,"F");
+    if(ls){doc.setLineWidth(1.2).rect(bx,byy,w,h)}else{doc.setLineDashPattern([3,3],0).setLineWidth(1).rect(bx,byy,w,h).setLineDashPattern([],0)}
+    doc.setFillColor(0).rect(bx,byy,w,20,"F");
+    doc.setFont("helvetica","bold").setFontSize(10).setTextColor(255).text(`${DOC_LT[s]} · ${DOC_TY[s]} : ${ls?ls.length:0}`,bx+9,byy+13.5);
+    doc.setFont("helvetica","normal").setFontSize(8).text(DOC_SUB[s],bx+w-9,byy+13.5,{align:"right"});
+    doc.setTextColor(0);let ty=byy+34;
+    if(!ls){doc.setFont("helvetica","italic").setFontSize(9.5).setTextColor(70).text("Aucune trace choisie",bx+10,ty+2);doc.setTextColor(0);return}
+    doc.setFont("helvetica","normal").setFontSize(9.5);
+    ls.forEach((l)=>{doc.rect(bx+10,ty-7,7,7);doc.text(l,bx+24,ty);ty+=l.length*11.5+4});
+  };
+  box(0,xT,y0,bwT,L[0],hh[0]);box(1,xL,y1,bwB,L[1],hh[1]);box(2,xR,y1,bwB,L[2],hh[2]);
+  const jy=y0+hh[0]+gap/2-2;doc.setFillColor(255).setLineWidth(1.2).roundedRect(W/2-66,jy-11,132,22,11,11,"FD");
+  doc.setFont("helvetica","bold").setFontSize(9.5).text("Jugement sur la cible",W/2,jy+3.5,{align:"center"});
+  y=y1+Math.max(hh[1],hh[2])+17;
+  /* 3. organisation */
+  sec(3,"L'organisation de la collecte","Pas tous les élèves à chaque tâche");
+  const body=d.traces.length?d.traces.map((t)=>[DOC_LT[t.s],t.t,"","tous · rotation · ciblés",""]):[["","Aucune trace choisie","","",""]];
+  AT(doc,{startY:y,margin:{left:M,right:M,bottom:M+16},theme:"grid",head:[["","Trace","Élément observable","Quels élèves (encercler)","Quand"]],body,
+    styles:{font:"helvetica",fontSize:9,textColor:0,lineColor:0,lineWidth:.6,cellPadding:{top:3,bottom:3,left:4,right:4},minCellHeight:20,valign:"middle"},
+    headStyles:{fillColor:[225,225,225],textColor:0,fontStyle:"bold",minCellHeight:18,fontSize:8.5},
+    columnStyles:{0:{cellWidth:22,halign:"center",fontStyle:"bold"},1:{cellWidth:172},3:{cellWidth:112,fontSize:8,textColor:80,halign:"center"},4:{cellWidth:84}}});
+  y=doc.lastAutoTable.finalY+15;
+  /* 4. portrait et décisions */
+  doc.setFontSize(9.5).setFont("helvetica","normal");
+  const cw=(CW-14)/2,wl=212,wr=CW-14-wl,cl=doc.splitTextToSize(d.conseil,wl-20);
+  const cks=["Les élèves savent quelles traces servent au jugement.","Le reste du groupe a une tâche autonome pendant les observations et les entretiens.","La conversion du niveau d'atteinte en pourcentage est décidée."].map((t)=>doc.splitTextToSize(t,wr-38));
+  const h4=Math.max(34+cl.length*11.5,28+cks.reduce((a,l)=>a+l.length*11.5+5,0))+4;
+  need(h4+36);sec(4,"Le portrait et les décisions");
+  doc.setLineWidth(1.2).rect(M,y,wl,h4).rect(M+wl+14,y,wr,h4);
+  doc.setFont("times","bold").setFontSize(13).text(d.verdict,M+10,y+19);
+  doc.setFont("helvetica","normal").setFontSize(9.5).text(cl,M+10,y+35);
+  doc.setFont("helvetica","bold").setFontSize(9.5).text("Avant de commencer",M+wl+24,y+17);
+  doc.setFont("helvetica","normal");let cy=y+33;
+  cks.forEach((l)=>{doc.setLineWidth(.9).rect(M+wl+24,cy-7.5,8,8);doc.text(l,M+wl+38,cy);cy+=l.length*11.5+5});
+  y+=h4+18;
+  doc.setLineWidth(.7).setFont("helvetica","bold").setFontSize(9.5);
+  doc.text("Si les traces divergent, je recueille :",M,y);doc.line(M+166,y+2,M+cw,y+2);
+  doc.text("Barème de conversion utilisé :",M+cw+14,y);doc.line(M+cw+14+140,y+2,W-M,y+2);y+=16;
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal").setFontSize(7.5).setTextColor(70).text(`Produit avec le planificateur du site Évaluer autrement · ${DOC_URL}`,M,H-26);doc.text(`Page ${i} de ${n}`,W-M,H-26,{align:"right"});doc.setTextColor(0)}
+  return doc;
+}
+function grilleCols(d){const cols=[];[0,1,2].forEach((s)=>d.traces.filter((t)=>t.s===s).forEach((t)=>cols.push({s,t:t.t})));return cols}
+function makeGrillePdf(jsPDF,AT,d){
+  const doc=new jsPDF({unit:"pt",format:"letter",orientation:"landscape"}),W=792,H=612,M=30,cols=grilleCols(d),n=Math.max(1,Math.min(40,d.n||28));
+  doc.setDrawColor(0).setTextColor(0);
+  doc.setFont("times","bold").setFontSize(19).text("Grille de consignation des traces",M,M+15);
+  doc.setFont("helvetica","normal").setFontSize(9).text(DOC_SITE,W-M,M+15,{align:"right"});
+  doc.setLineWidth(2.2).line(M,M+24,W-M,M+24);
+  let y=M+40;const lw=W-2*M-250;
+  const kv=(k,v,xx,yy,mw)=>{doc.setFont("helvetica","bold").setFontSize(9).text(k,xx,yy);const kw=doc.getTextWidth(k)+4;doc.setFont("helvetica","normal");const l=doc.splitTextToSize(v,mw-kw);doc.text(l,xx+kw,yy);return l.length};
+  let kx0=M;[["Discipline :",d.disc],["Groupe :",d.groupe||"__________"],["Tâche :","____________________"]].forEach(([k,v])=>{kv(k,v,kx0,y,400);doc.setFont("helvetica","bold");const a=doc.getTextWidth(k);doc.setFont("helvetica","normal");kx0+=a+4+doc.getTextWidth(v)+18});y+=13;
+  y+=kv("Cible d'apprentissage :",d.cible||"À écrire",M,y,lw)*11+2;
+  y+=kv("Critère :",d.crit,M,y,lw)*11+2;
+  y+=kv("Opération intellectuelle observée :",d.oi,M,y,lw)*11+2;
+  const lx=W-M-236,ly=M+31;doc.setLineWidth(1).rect(lx,ly,236,52);
+  doc.setFont("helvetica","bold").setFontSize(8.5).text("Dans chaque case",lx+8,ly+12);
+  let kx=lx+8;[["A","cible atteinte"],["V","en voie d'atteinte"],["N","non atteinte"]].forEach(([k,t])=>{doc.rect(kx,ly+18,11,11);doc.setFont("helvetica","bold").text(k,kx+5.5,ly+26.5,{align:"center"});doc.setFont("helvetica","normal").text(t,kx+15,ly+26.5);kx+=22+doc.getTextWidth(t)});
+  doc.setFontSize(8).text("Une case vide : aucune trace recueillie. C'est normal.",lx+8,ly+44);
+  y=Math.max(y,ly+58)+4;
+  const cnt=[0,1,2].map((s)=>cols.filter((c)=>c.s===s).length);
+  const top=[{content:"",colSpan:2,styles:{fillColor:255,lineWidth:0}}];
+  [0,1,2].forEach((s)=>{if(cnt[s])top.push({content:`${DOC_LT[s]} · ${DOC_TY[s]}`,colSpan:cnt[s],styles:{halign:"center",fillColor:0,textColor:255,fontSize:cnt[s]===1&&cols.length>4?7:8.5,overflow:"visible"}})});
+  top.push({content:"",colSpan:2,styles:{fillColor:255,lineWidth:0}});
+  const rot=cols.length>7,headH=rot?104:44;
+  const head2=["No","Élève",...cols.map((c)=>rot?"":c.t),"Jugement sur la cible","Trace à recueillir ou note"];
+  const body=[];for(let i=1;i<=n;i++)body.push([String(i),...Array(head2.length-1).fill("")]);
+  let rowH=Math.min(17,(H-y-M-32-headH)/n);if(rowH<10.4)rowH=15;
+  const wN=cols.length>8?96:126,wT=cols.length>8?80:112,wC=cols.length?(W-2*M-22-wN-58-wT)/cols.length:0;
+  const cs={0:{cellWidth:22,halign:"center",fontSize:7.5,textColor:60},1:{cellWidth:wN}};
+  cs[head2.length-2]={cellWidth:58};cs[head2.length-1]={cellWidth:wT};
+  cols.forEach((c,i)=>{cs[i+2]=c.s===1?{cellWidth:wC,fillColor:[235,235,235]}:{cellWidth:wC}});
+  AT(doc,{startY:y,margin:{left:M,right:M,bottom:M+14},theme:"grid",head:[top,head2],body,
+    styles:{font:"helvetica",fontSize:8,textColor:0,lineColor:0,lineWidth:.5,cellPadding:{top:1,bottom:1,left:3,right:3},minCellHeight:rowH,valign:"middle"},
+    headStyles:{fillColor:255,textColor:0,fontStyle:"bold",fontSize:7.5,valign:"bottom",minCellHeight:14,cellPadding:3},
+    columnStyles:cs,
+    didParseCell:(h)=>{if(rot&&h.section==="head"&&h.row.index===1)h.cell.styles.minCellHeight=headH},
+    didDrawCell:(h)=>{if(!rot||h.section!=="head"||h.row.index!==1)return;const c=cols[h.column.index-2];if(!c)return;
+      doc.setFont("helvetica","bold").setFontSize(7.5).setTextColor(0);const l=doc.splitTextToSize(c.t,headH-10).slice(0,3),x0=h.cell.x+h.cell.width/2-(l.length-1)*4.4+2.6;
+      l.forEach((t,i)=>doc.text(t,x0+i*8.8,h.cell.y+h.cell.height-5,{angle:90}))}});
+  const np=doc.getNumberOfPages();
+  for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont("helvetica","normal").setFontSize(7.5).setTextColor(60).text("On ne recueille pas toutes les traces pour tous les élèves à chaque tâche. Le jugement porte sur la tendance et sur les traces les plus récentes.",M,H-22);doc.text(`${DOC_URL} · Page ${i} de ${np}`,W-M,H-22,{align:"right"});doc.setTextColor(0)}
+  return doc;
+}
+async function makeGrilleXlsx(ExcelJS,d){
+  const wb=new ExcelJS.Workbook();wb.creator="Évaluer autrement";
+  const ws=wb.addWorksheet("Grille",{pageSetup:{orientation:"landscape",paperSize:1,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+  const cols=grilleCols(d),n=Math.max(1,Math.min(40,d.n||28)),nc=cols.length+4,last=nc;
+  const thin={style:"thin",color:{argb:"FF000000"}},bd={top:thin,left:thin,bottom:thin,right:thin};
+  ws.columns=[{width:5},{width:26},...cols.map(()=>({width:17})),{width:14},{width:30}];
+  const line=(r,txt,o={})=>{ws.mergeCells(r,1,r,last);const c=ws.getCell(r,1);c.value=txt;c.font=Object.assign({name:"Arial",size:10},o.font||{});c.alignment={wrapText:true,vertical:"middle"};if(o.h)ws.getRow(r).height=o.h;return c};
+  const rt=(k,v)=>({richText:[{text:k+" ",font:{name:"Arial",size:10,bold:true}},{text:v,font:{name:"Arial",size:10}}]});
+  line(1,"Grille de consignation des traces",{font:{size:16,bold:true},h:26});
+  line(2,rt("Discipline :",d.disc+"     ")).value={richText:[...rt("Discipline :",d.disc+"     ").richText,...rt("Groupe :",(d.groupe||"")+"     ").richText,...rt("Tâche :","").richText]};
+  line(3,rt("Cible d'apprentissage :",d.cible||"À écrire"));
+  line(4,rt("Critère :",d.crit+"     ")).value={richText:[...rt("Critère :",d.crit+"     ").richText,...rt("Opération intellectuelle observée :",d.oi).richText]};
+  line(5,"Dans chaque case : A = cible atteinte, V = en voie d'atteinte, N = non atteinte. Une case vide veut dire qu'aucune trace n'a été recueillie pour cet élève. C'est normal.",{font:{italic:true,size:9},h:26});
+  const HG=7,HC=8,R0=9;
+  const fill=(argb)=>({type:"pattern",pattern:"solid",fgColor:{argb}});
+  let c0=3;[0,1,2].forEach((s)=>{const k=cols.filter((c)=>c.s===s).length;if(!k)return;if(k>1)ws.mergeCells(HG,c0,HG,c0+k-1);const c=ws.getCell(HG,c0);c.value=`${DOC_LT[s]} · ${DOC_TY[s]}`;for(let j=c0;j<c0+k;j++){const x=ws.getCell(HG,j);x.fill=fill("FF000000");x.font={name:"Arial",size:10,bold:true,color:{argb:"FFFFFFFF"}};x.alignment={horizontal:"center"};x.border=bd}c0+=k});
+  const heads=["No","Élève",...cols.map((c)=>c.t),"Jugement sur la cible","Trace à recueillir ou note"];
+  heads.forEach((h,i)=>{const c=ws.getCell(HC,i+1);c.value=h;c.font={name:"Arial",size:9,bold:true};c.alignment={wrapText:true,vertical:"bottom"};c.border=bd;c.fill=fill(i>=2&&i<2+cols.length&&cols[i-2].s===1?"FFE0E0E0":"FFF2F2F2")});
+  ws.getRow(HC).height=52;
+  const colL=(i)=>ws.getColumn(i).letter;
+  for(let r=0;r<n;r++){const row=R0+r;for(let j=1;j<=nc;j++){const c=ws.getCell(row,j);c.border=bd;c.font={name:"Arial",size:10};if(j===1){c.value=r+1;c.alignment={horizontal:"center"}}else if(j>2&&j<nc){c.alignment={horizontal:"center"};c.dataValidation={type:"list",allowBlank:true,formulae:['"A,V,N"'],showErrorMessage:true,errorTitle:"Valeur non prévue",error:"Inscrire A, V ou N ou laisser la case vide."};if(j<nc-1&&cols[j-3].s===1)c.fill=fill("FFE0E0E0")}}ws.getRow(row).height=18}
+  const RB=R0+n,labs=[["Traces recueillies",null],["Cible atteinte (A)","A"],["En voie d'atteinte (V)","V"],["Non atteinte (N)","N"]];
+  labs.forEach(([lab,k],i)=>{const row=RB+i;ws.mergeCells(row,1,row,2);const a=ws.getCell(row,1);a.value=lab;a.font={name:"Arial",size:9,bold:true};a.alignment={horizontal:"right"};a.border=bd;
+    for(let j=3;j<nc;j++){const rg=`${colL(j)}${R0}:${colL(j)}${RB-1}`,c=ws.getCell(row,j);c.value={formula:k?`COUNTIF(${rg},"${k}")`:`COUNTA(${rg})`};c.font={name:"Arial",size:9,bold:true};c.alignment={horizontal:"center"};c.border=bd;c.fill=fill("FFF2F2F2")}});
+  ws.views=[{state:"frozen",xSplit:2,ySplit:HC}];
+  ws.pageSetup.printTitlesRow=`${HG}:${HC}`;
+  const nt=ws.getCell(RB+5,1);ws.mergeCells(RB+5,1,RB+5,last);nt.value="On ne recueille pas toutes les traces pour tous les élèves à chaque tâche. Le jugement porte sur la tendance et sur les traces les plus récentes. Produit avec le planificateur du site Évaluer autrement : "+DOC_URL;nt.font={name:"Arial",size:8,italic:true};nt.alignment={wrapText:true};ws.getRow(RB+5).height=24;
+  return wb;
+}
+const LIBS={pdf:[["https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js","sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"],["https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js","sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3"]],
+  xlsx:[["https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js","sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz"]]};
+const libP={};
+const loadJs=([u,h])=>libP[u]||(libP[u]=new Promise((ok,ko)=>{const x=document.createElement("script");x.src=u;x.integrity=h;x.crossOrigin="anonymous";x.onload=ok;x.onerror=()=>{delete libP[u];x.remove();ko(new Error("lib"))};document.head.appendChild(x)}));
+const loadLib=async(k)=>{for(const l of LIBS[k])await loadJs(l)};
+const docData=()=>{const cnt=[0,0,0];plan.t.forEach((i)=>cnt[TR[i][0]]++);const [verdict,conseil]=bilan(cnt);
+  return{disc:DISC.find((x)=>x[0]===plan.d)[1],cible:plan.c.trim(),crit:"Utilisation appropriée de connaissances",oi:OI[plan.d][plan.o],groupe:plan.g.trim(),n:plan.n,
+    traces:plan.t.slice().sort((a,b)=>a-b).map((i)=>({s:TR[i][0],t:TR[i][1]})),verdict,conseil}};
+const docName=(base,ext)=>{const g=plan.g.trim().replace(/[^\p{L}\p{N} _-]/gu,"").trim();return base+(g?" - groupe "+g:"")+"."+ext};
+const saveBlob=(blob,name)=>{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+$(".docs").addEventListener("click",async(e)=>{const b=e.target.closest("[data-dl]");if(!b||b.disabled)return;
+  const k=b.dataset.dl,msg=$("#pMsg"),d=docData();$$("[data-dl]").forEach((x)=>{x.disabled=true});msg.textContent="Préparation du document…";
+  try{
+    if(k==="gxlsx"){await loadLib("xlsx");const wb=await makeGrilleXlsx(window.ExcelJS,d);
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),docName("Grille de consignation","xlsx"))}
+    else{await loadLib("pdf");const J=window.jspdf.jsPDF,AT=(doc,o)=>doc.autoTable(o);
+      const doc=k==="plan"?makePlanPdf(J,AT,d):makeGrillePdf(J,AT,d);saveBlob(doc.output("blob"),docName(k==="plan"?"Plan de triangulation":"Grille de consignation","pdf"))}
+    msg.textContent="Document prêt. Il se trouve dans vos téléchargements."}
+  catch(err){msg.textContent=err&&err.message==="lib"?"Le générateur de documents n'a pas pu être chargé. Vérifiez votre connexion Internet puis réessayez.":"Le document n'a pas pu être produit. Réessayez ou changez de navigateur."}
+  $$("[data-dl]").forEach((x)=>{x.disabled=x.dataset.dl!=="plan"&&!plan.t.length})});
 
 /* ---------- Études de cas ---------- */
 const K=[

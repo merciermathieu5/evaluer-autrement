@@ -4,11 +4,13 @@ Site sur la triangulation des traces d'apprentissage (observations, conversation
 
 Une seule page HTML sans serveur ni dépendance à installer. Les polices viennent de Google Fonts. Si elles ne chargent pas, la page utilise les polices du système.
 
+Les documents à télécharger sont produits dans le navigateur. Rien n'est envoyé à un serveur. Les bibliothèques jsPDF, jsPDF-AutoTable et ExcelJS sont chargées depuis jsDelivr au premier téléchargement seulement, avec vérification d'intégrité.
+
 ## Contenu
 
 1. Accueil : le triangle des trois types de traces et du jugement professionnel
 2. Les trois types de traces : exemples en géographie et en histoire et éducation à la citoyenneté, façons de garder des traces et rôle de chacun
-3. Croiser les traces : un exemple complet et un planificateur de traces
+3. Croiser les traces : un exemple complet et un planificateur en cinq étapes qui produit un plan de triangulation (PDF) et une grille de consignation des traces (PDF et Excel)
 4. Trois études de cas calculées pour 168 élèves, avec points forts, enjeux et limites
 5. Une responsabilité partagée : enseignant, direction et conseiller pédagogique, puis quatre paliers
 6. Les conditions de mise en œuvre : douze fiches (lieux, élèves et personnel)
