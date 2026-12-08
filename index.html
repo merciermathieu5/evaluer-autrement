@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light;--ink:#1e2428;--mute:#3c444a;--dark:#22282d;--rule:#d4d2cc;--soft:#f4f3f0;--obs:#2f5d7c;--obs-t:#e6edf2;--con:#8c4a2f;--con-t:#f3e9e3;--pro:#4f6b3a;--pro-t:#eaf0e4}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font:17px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0}
 h4{margin:0 0 8px;font-size:18px}
@@ -44,12 +44,12 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 /* entete */
 .top{background:#fff;border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:flex-end;justify-content:space-between}
-.brand{text-decoration:none;padding:14px 0 12px}
+.brand{text-decoration:none;padding:22px 0 18px}
 .brand b{display:block;font:700 28px/1.1 "Source Serif 4",Georgia,serif}.brand span{font-size:15px;color:var(--mute)}
 .nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:0 16px;font-weight:600;font-size:16px}
-.nav a{flex:none;padding:8px 0 10px;text-decoration:none;border-top:5px solid var(--rule)}
-@media(min-width:761px) and (max-width:1040px){html{scroll-padding-top:110px}}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600}
+.nav a{flex:none;padding:12px 0 14px;text-decoration:none;border-top:5px solid var(--rule)}
+@media(min-width:761px) and (max-width:1060px){html{scroll-padding-top:128px}}
 @media(max-width:760px){.nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav .wrap::-webkit-scrollbar{display:none}}
 .nav a.on{font-weight:700;border-top-color:var(--dark)}
 
@@ -83,7 +83,7 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .plan input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--dark)}
 .plan select{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--dark);background:#fff;max-width:100%}
 .tag{display:inline-block;padding:0 8px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
-.pan{position:sticky;top:72px;border:2px solid var(--dark);padding:18px 20px;background:#fff}
+.pan{position:sticky;top:80px;border:2px solid var(--dark);padding:18px 20px;background:#fff}
 .mrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 1.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .bar{height:14px;background:#fff;border:1px solid var(--c)}.bar i{display:block;height:100%;background:var(--c)}
 @media(max-width:860px){.tr3,.verd,.plan{grid-template-columns:1fr}.verd>div+div{border-left:0;border-top:1px solid var(--rule)}.pan{position:static}}
@@ -141,7 +141,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 <a href="#sources" data-src="2" style="border-top-color:var(--pro)">Productions</a>
 <a href="#croiser">Croiser</a>
 <a href="#cas">Études de cas</a>
-<a href="#responsabilites">Responsabilités</a>
+<a href="#responsabilites">Rôles</a>
 <a href="#conditions">Conditions</a>
 <a href="#references">Références</a>
 </div></nav>
