@@ -6,9 +6,9 @@ Une seule page HTML sans serveur ni dépendance à installer. Les polices vienne
 
 ## Contenu
 
-1. Accueil : le triangle des trois sources et du jugement professionnel
-2. Les trois sources : exemples en géographie et en histoire et éducation à la citoyenneté, façons de garder des traces et rôle de chacun
-3. Croiser les sources : un exemple complet et un planificateur de traces
+1. Accueil : le triangle des trois types de traces et du jugement professionnel
+2. Les trois types de traces : exemples en géographie et en histoire et éducation à la citoyenneté, façons de garder des traces et rôle de chacun
+3. Croiser les traces : un exemple complet et un planificateur de traces
 4. Trois études de cas calculées pour 168 élèves, avec points forts, enjeux et limites
 5. Une responsabilité partagée : enseignant, direction et conseiller pédagogique, puis quatre paliers
 6. Les conditions de mise en œuvre : douze fiches (lieux, élèves et personnel)

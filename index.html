@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Évaluer autrement en univers social</title>
-<meta name="claude:search" content="Site sur la triangulation des traces d'apprentissage en univers social au 1er cycle du secondaire. On choisit une source dans un triangle (observations, conversations, productions), on ouvre des paragraphes explicatifs, on planifie ses traces, on parcourt trois études de cas avec 168 élèves et on consulte les responsabilités de l'enseignant, de la direction et du conseiller pédagogique. Style sobre, gris anthracite et trois teintes.">
+<meta name="claude:search" content="Site sur la triangulation des traces d'apprentissage en univers social au 1er cycle du secondaire. On choisit un type de traces dans un triangle (observations, conversations, productions), on ouvre des paragraphes explicatifs, on planifie ses traces, on parcourt trois études de cas avec 168 élèves et on consulte les responsabilités de l'enseignant, de la direction et du conseiller pédagogique. Style sobre, gris anthracite et trois teintes.">
 
 <meta name="description" content="La triangulation des traces d'apprentissage en univers social au 1er cycle du secondaire : observations, conversations et productions, études de cas et responsabilités partagées.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,10 +67,10 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .tri button[aria-pressed=true]{background:var(--c);color:#fff;border-color:#fff}
 .tri span{left:32.5%;top:53%;background:var(--dark);border:2px solid #fff;font-size:clamp(13px,1.7vw,16px)}
 
-/* sources */
-#sources{background:var(--tint)}#sources .strip{background:var(--c)}
-#sources .card.ex{border-top:6px solid var(--c)}
-#sources h4.r{padding-bottom:6px;border-bottom:3px solid var(--c)}
+/* types de traces */
+#traces{background:var(--tint)}#traces .strip{background:var(--c)}
+#traces .card.ex{border-top:6px solid var(--c)}
+#traces h4.r{padding-bottom:6px;border-bottom:3px solid var(--c)}
 .liees{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:24px}
 .liees .btn{margin-left:auto;background:var(--c)}
 
@@ -161,9 +161,9 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </div></header>
 <nav class="nav" aria-label="Navigation principale"><div class="wrap">
 <a href="#accueil" class="on">Accueil</a>
-<a href="#sources" data-src="0" style="border-top-color:var(--obs)">Observations</a>
-<a href="#sources" data-src="1" style="border-top-color:var(--con)">Conversations</a>
-<a href="#sources" data-src="2" style="border-top-color:var(--pro)">Productions</a>
+<a href="#traces" data-src="0" style="border-top-color:var(--obs)">Observations</a>
+<a href="#traces" data-src="1" style="border-top-color:var(--con)">Conversations</a>
+<a href="#traces" data-src="2" style="border-top-color:var(--pro)">Productions</a>
 <a href="#croiser">Croiser</a>
 <a href="#cas">Études de cas</a>
 <a href="#responsabilites">Rôles</a>
@@ -178,7 +178,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 <p style="font-size:20px;line-height:1.5">Observer, converser et faire produire : des traces qui se croisent pour fonder le jugement professionnel de l'enseignant au 1er cycle du secondaire.</p>
 <p>L'enseignant la pratique en classe. La direction et le conseiller pédagogique en créent les conditions. Personne ne triangule seul.</p>
 <p class="note"><b>Pas à tous et pas tout de suite.</b> L'évaluation autrement s'intègre graduellement et respecte le cheminement de chaque enseignant.</p>
-<p style="margin:0;font-weight:600;color:#fff">Choisissez une source dans le triangle pour commencer.</p>
+<p style="margin:0;font-weight:600;color:#fff">Choisissez un type de traces dans le triangle pour commencer.</p>
 </div>
 <div class="tri">
 <svg viewBox="0 0 460 340" aria-hidden="true"><polygon points="230,48 80,290 380,290" fill="none" stroke="#7d93a3" stroke-width="2"/><path d="M230 48 L230 209 M80 290 L230 209 M380 290 L230 209" fill="none" stroke="#7d93a3" stroke-width="2" stroke-dasharray="5 6"/></svg>
@@ -189,7 +189,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </div>
 </div></section>
 
-<section id="sources">
+<section id="traces">
 <div class="strip"><div class="wrap" style="align-items:center">
 <div><p id="sNum"></p><h2 id="sTitle"></h2></div>
 <div class="tabs" id="sTabs"></div>
@@ -203,9 +203,9 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </section>
 
 <section id="croiser">
-<div class="strip"><div class="wrap"><h2>Croiser les trois sources</h2><p>Une cible vue sous trois angles</p></div></div>
+<div class="strip"><div class="wrap"><h2>Croiser les trois types de traces</h2><p>Une cible vue sous trois angles</p></div></div>
 <div class="wrap body">
-<p class="lede">Trianguler ne veut pas dire évaluer plus souvent. Il s'agit de choisir pour une même cible une trace de chaque source puis de vérifier si elles disent la même chose.</p>
+<p class="lede">Trianguler ne veut pas dire évaluer plus souvent. Il s'agit de choisir pour une même cible une trace de chaque type puis de vérifier si elles disent la même chose.</p>
 <p class="dans">Dans cette section : <a href="#mots">Trois mots à distinguer</a> · <a href="#exemple">Un exemple</a> · <a href="#planificateur">Le planificateur</a> · <a href="#pourcentage">Du niveau d'atteinte au pourcentage</a></p>
 
 <h3 class="h3" id="mots">Trois mots à distinguer</h3>
@@ -231,7 +231,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </div>
 
 <h3 class="h3" id="planificateur">Planifier ses trois traces pour une cible</h3>
-<p class="lede">Avancez une étape à la fois : la cible, puis chaque source de traces, puis votre portrait. Le plan reste dans ce navigateur et se copie en un clic.</p>
+<p class="lede">Avancez une étape à la fois : la cible, puis chaque type de traces, puis votre portrait. Le plan reste dans ce navigateur et se copie en un clic.</p>
 <div class="wiz">
 <ol class="wsteps" id="wSteps"></ol>
 <p class="wtally" id="wTally" aria-live="polite"></p>
@@ -297,7 +297,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 <div class="wrap body">
 <p class="lede">Demander aux enseignants de trianguler sans leur en donner les moyens ne fonctionne pas. Chaque rôle a sa part.</p>
 <div class="princ">
-<div><b>Une intégration graduelle</b>L'objectif n'est pas que tous évaluent autrement tout de suite. On commence par une source, une cible et un groupe.</div>
+<div><b>Une intégration graduelle</b>L'objectif n'est pas que tous évaluent autrement tout de suite. On commence par un type de traces, une cible et un groupe.</div>
 <div><b>Le cheminement de chacun respecté</b>Chaque enseignant avance à son rythme. La direction soutient ce cheminement sans l'imposer ni le presser.</div>
 </div>
 <div class="g3" id="roles"></div>
@@ -362,7 +362,7 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??
 const li=(a)=>a.map((x)=>`<li><details><summary>${x[0]}</summary><p>${x[1]}</p></details></li>`).join("");
 const SRC=[["Observation","var(--obs)","var(--obs-t)"],["Conversation","var(--con)","var(--con-t)"],["Production","var(--pro)","var(--pro-t)"]];
 
-/* ---------- Les trois sources ---------- */
+/* ---------- Les trois types de traces ---------- */
 const S=[
 {t:"Observations",sub:"ce que je vois l'élève faire",
 geo:[["Lire une carte et repérer les attraits d'un territoire touristique","Pendant que l'élève travaille avec la carte, l'enseignant note s'il repère les attraits sans aide. Une minute par élève suffit."],["Aménager un territoire dans Minecraft Éducation en respectant des contraintes","Les choix d'aménagement montrent ce que l'élève comprend du territoire. On observe la décision et non l'habileté au jeu."],["Appliquer des stratégies pendant une lecture attentive","Surligner, annoter ou relire sont des gestes visibles. Ils indiquent comment l'élève traite un texte authentique."]],
@@ -409,21 +409,21 @@ P4:["Charge de consignation","Au 1er cycle, une même personne enseigne à 150 o
 
 let cur=0;
 function renderSource(i){
-  cur=i;const s=S[i],sec=$("#sources");
+  cur=i;const s=S[i],sec=$("#traces");
   sec.style.setProperty("--c",SRC[i][1]);sec.style.setProperty("--tint",SRC[i][2]);
-  $("#sNum").textContent=`Source ${i+1} de 3`;
+  $("#sNum").textContent=`Type de traces ${i+1} de 3`;
   $("#sTitle").textContent=`${s.t} : ${s.sub}`;
   $("#sTabs").innerHTML=S.map((x,k)=>`<button data-src="${k}" aria-pressed="${k===i}">${x.t}</button>`).join("");
   $("#sEx").innerHTML=[["En géographie",s.geo],["En histoire et éducation à la citoyenneté",s.hec],["Comment garder des traces",s.cons]].map(([h,a])=>`<div class="card ex"><h4>${h}</h4><ul>${li(a)}</ul></div>`).join("");
   $("#sQui").textContent=`Qui fait quoi pour les ${s.t.toLowerCase()}`;
   $("#sRoles").innerHTML=[["L'enseignant en classe",s.ens],["La direction",s.dir],["Le conseiller pédagogique",s.cp]].map(([h,a])=>`<div class="card"><h4 class="r">${h}</h4><ul>${li(a)}</ul></div>`).join("");
   $("#sFiches").innerHTML=s.fiches.map((k)=>`<a href="#fiche-${k}" data-fiche="${k}" style="font-weight:600">${F[k][0]} <span style="font-weight:400">(${DIM[k[0]][0]})</span></a>`).join("");
-  const nx=(i+1)%3;$("#sNext").textContent=(nx===0?"Revenir aux observations":"Source suivante : "+S[nx].t)+" →";$("#sNext").dataset.src=nx;
+  const nx=(i+1)%3;$("#sNext").textContent=(nx===0?"Revenir aux observations":"Type de traces suivant : "+S[nx].t)+" →";$("#sNext").dataset.src=nx;
   $$(".tri button").forEach((b)=>b.setAttribute("aria-pressed",+b.dataset.src===i));
 }
 document.addEventListener("click",(e)=>{
   const b=e.target.closest("[data-src]");
-  if(b){renderSource(+b.dataset.src);if(!b.closest("#sources")||b.id==="sNext")$("#sources").scrollIntoView();if(b.tagName==="A")e.preventDefault();return}
+  if(b){renderSource(+b.dataset.src);if(!b.closest("#traces")||b.id==="sNext")$("#traces").scrollIntoView();if(b.tagName==="A")e.preventDefault();return}
   const f=e.target.closest("[data-fiche]");
   if(f){const d=document.getElementById("fiche-"+f.dataset.fiche);if(d){d.open=true}}
 });
@@ -456,8 +456,8 @@ $("#pDisc").innerHTML=DISC.map(([k,n])=>`<option value="${k}">${n}</option>`).jo
 [0,1,2].forEach((s)=>{$("#pT"+s).innerHTML=TR.map(([k,t],i)=>k===s?`<label class="t" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")});
 function bilan(cnt){
   const k=cnt.filter(Boolean).length,tot=plan.t.length;
-  if(!tot)return["Aucune trace choisie","Commencez par une source que vous maîtrisez déjà puis ajoutez-en une autre."];
-  if(k<3){const miss=SRC.filter((_,i)=>!cnt[i]).map((x)=>x[0].toLowerCase()+"s").join(" et ");return[k===1?"Une seule source":"Deux sources sur trois",`Ajoutez des ${miss} pour confirmer ou nuancer ce que les autres traces montrent.`]}
+  if(!tot)return["Aucune trace choisie","Commencez par un type de traces que vous maîtrisez déjà puis ajoutez-en un autre."];
+  if(k<3){const miss=SRC.filter((_,i)=>!cnt[i]).map((x)=>x[0].toLowerCase()+"s").join(" et ");return[k===1?"Un seul type de traces":"Deux types de traces sur trois",`Ajoutez des ${miss} pour confirmer ou nuancer ce que les autres traces montrent.`]}
   if(tot>6)return["Triangulé mais lourd","Avec 150 à 180 élèves, visez la suffisance. Retirez les traces qui n'apportent rien de neuf sur la cible."];
   return["Triangulation solide","Trois angles sur une même cible. Prévoyez qui sera observé et qui aura un entretien : pas tous les élèves à chaque tâche."];
 }
@@ -503,15 +503,15 @@ ctx:"tâche du RÉCIT de l'univers social au 1er cycle. Quatre périodes. Les é
 cible:"expliquer un impact des réseaux sociaux sur un territoire touristique.",crit:"utilisation appropriée de connaissances.",oi:"déterminer des facteurs explicatifs et des conséquences.",
 traces:[[2,"Publication de l'élève",168,"Tous les élèves remettent une publication. Une grille à deux éléments observables permet de l'interpréter en deux minutes environ.","environ 5 h 30 hors classe."],[0,"Recherche en classe",120,"Cinq élèves ciblés par période pendant la recherche. Un seul élément observable : l'élève relie une information à un impact sur le territoire.","aucun temps ajouté."],[1,"Entretien de trois minutes",24,"Réservé aux élèves dont la publication et l'observation se contredisent ou dont une trace manque. Quatre élèves par groupe pendant le travail autonome.","72 minutes prises en classe."]],
 eleves:[["Léa",["Relie seule une information à un impact",1],["Entretien non requis",0],["Deux éléments observés",1],"Cible atteinte","Deux traces concordent. L'enseignant garde ses entretiens pour les élèves dont le portrait est moins clair."],["Noah",["N'arrive pas à expliquer son sujet",1],["Ne peut pas justifier sa publication",1],["Publication très soignée",1],"En voie d'atteinte","La production seule aurait donné un résultat trop élevé. L'entretien montre que l'explication ne vient pas de lui."],["Jade",["Non observée dans cette tâche",0],["Explique clairement deux impacts",1],["Texte court et confus",1],"Cible atteinte","L'écrit masquait sa compréhension. Elle sera observée en priorité à la prochaine tâche."]],
-forts:["Une trace existe pour chaque élève.","La même grille sert aux trois sources.","L'entretien corrige un jugement fondé sur la seule production."],
+forts:["Une trace existe pour chaque élève.","La même grille sert aux trois types de traces.","L'entretien corrige un jugement fondé sur la seule production."],
 enjeux:["Le niveau d'atteinte reste à convertir en pourcentage pour le bulletin.","L'authenticité d'une production numérique faite en équipe ou avec l'IA.","La qualité technique de la publication ne doit pas influencer le jugement.","L'accès aux appareils est inégal à la maison."],
 limites:["La correction reste lourde : plus de cinq heures pour 168 publications.","48 élèves ne sont pas observés pendant cette tâche.","Seuls 24 élèves ont un entretien. La triangulation complète ne touche pas tout le monde.","La discussion de groupe laisse peu de traces individuelles."],
-soutien:["Du temps en journée pédagogique pour bâtir la grille à deux éléments observables.","L'aide du conseiller pédagogique pour formuler des éléments observables valables pour les trois sources.","Des appareils disponibles en classe pour que la production ne se fasse pas à la maison."]},
+soutien:["Du temps en journée pédagogique pour bâtir la grille à deux éléments observables.","L'aide du conseiller pédagogique pour formuler des éléments observables valables pour les trois types de traces.","Des appareils disponibles en classe pour que la production ne se fasse pas à la maison."]},
 {tab:"Cas 2 · Géographie",s:0,sub:"Entrée par l'observation",title:"Territoire énergétique dans Minecraft Éducation",
 ctx:"tâche de Mathieu Mercier en 1re secondaire. Les élèves développent l'hydroélectricité et l'éolien dans un monde Minecraft et remplissent un cahier de l'élève. Calcul fait pour quatre périodes.",
 cible:"expliquer comment les contraintes d'un territoire énergétique influencent l'emplacement d'un barrage ou d'un parc éolien.",crit:"utilisation appropriée de connaissances.",oi:"mettre en relation des faits.",
 traces:[[0,"Construction dans le monde",144,"Six élèves ciblés par période pendant la construction. Un seul élément observable noté sur une grille.","aucun temps ajouté."],[1,"Question éclair d'une minute",144,"Posée aux mêmes élèves pendant qu'ils construisent : pourquoi ici? La réponse se note sur la même grille.","environ six minutes par période."],[2,"Cahier de l'élève",168,"Tous remplissent le cahier. Les résultats critériés se consignent au bas de chaque page pendant la tâche.","environ trois heures de survol."]],
-eleves:[["Émile",["Place le barrage selon le débit de la rivière",1],["Justifie son choix à l'oral",1],["Cahier incomplet",1],"Cible atteinte","Élève qui a un plan d'intervention pour l'écrit. Deux sources sur trois montrent sa compréhension. Le cahier ne décide pas seul."],["Rose",["Suit sa coéquipière sans décider",1],["Explique bien les contraintes",1],["Cahier complet",1],"Cible atteinte","L'observation seule l'aurait sous-estimée. La question éclair rétablit le portrait."],["Thomas",["Absent",0],["Absent",0],["Cahier rempli à la maison",1],"Jugement reporté","Une seule trace recueillie hors classe ne suffit pas. Il sera vu en premier à la tâche suivante."]],
+eleves:[["Émile",["Place le barrage selon le débit de la rivière",1],["Justifie son choix à l'oral",1],["Cahier incomplet",1],"Cible atteinte","Élève qui a un plan d'intervention pour l'écrit. Deux types de traces sur trois montrent sa compréhension. Le cahier ne décide pas seul."],["Rose",["Suit sa coéquipière sans décider",1],["Explique bien les contraintes",1],["Cahier complet",1],"Cible atteinte","L'observation seule l'aurait sous-estimée. La question éclair rétablit le portrait."],["Thomas",["Absent",0],["Absent",0],["Cahier rempli à la maison",1],"Jugement reporté","Une seule trace recueillie hors classe ne suffit pas. Il sera vu en premier à la tâche suivante."]],
 forts:["L'observation et la conversation se recueillent dans le même geste.","Le cahier ne pénalise plus les élèves en difficulté à l'écrit.","Les élèves sont engagés et l'enseignant peut circuler."],
 enjeux:["Le niveau d'atteinte reste à convertir en pourcentage pour le bulletin.","Évaluer la géographie et non l'habileté au jeu.","Savoir qui a fait quoi dans une équipe.","Les élèves discrets risquent d'être moins vus.","L'explication orale acceptée doit respecter le plan d'intervention."],
 limites:["Tout dépend des appareils, des licences et du réseau.","24 élèves ne sont ni observés ni questionnés pendant cette tâche.","Consigner en circulant demande de l'entraînement.","Une panne fait perdre une période d'observation.","Le temps d'appropriation de l'outil s'ajoute à la tâche."],
@@ -535,7 +535,7 @@ function renderCase(i){
 <h3 style="font-size:clamp(26px,3.2vw,32px);margin:2px 0 8px">${c.title}</h3>
 <p style="margin:0 0 4px"><b>Situation :</b> ${c.ctx}</p><p style="margin:0 0 4px"><b>Cible d'apprentissage :</b> ${c.cible}</p><p style="margin:0 0 4px"><b>Critère du cadre d'évaluation :</b> ${c.crit}</p><p style="margin:0"><b>Opération intellectuelle observée :</b> ${c.oi}</p>
 <h3 class="h3">Ce que l'enseignant recueille</h3>
-<p class="lede">La barre montre combien d'élèves sur 168 laissent une trace de chaque source pendant cette tâche.</p>
+<p class="lede">La barre montre combien d'élèves sur 168 laissent une trace de chaque type pendant cette tâche.</p>
 <div class="g3">${c.traces.map((t)=>`<div class="trace" style="--c:${SRC[t[0]][1]};--tint:${SRC[t[0]][2]}"><b style="color:var(--c)">${SRC[t[0]][0]}</b><b class="n">${t[1]}</b><div class="bar"><i style="width:${Math.round(t[2]/168*100)}%"></i></div><p style="margin:6px 0 10px;font-weight:700">${t[2]} élèves sur 168</p><details><summary>Comment et à quel coût</summary><p>${t[3]}</p><p><b>Temps :</b> ${t[4]}</p></details></div>`).join("")}</div>
 <h3 class="h3">Trois élèves suivis</h3>
 <p class="lede">Une case pleine indique une trace recueillie. Une case pointillée indique une trace absente.</p>
@@ -551,7 +551,7 @@ $("#cas").addEventListener("click",(e)=>{const b=e.target.closest("[data-cas]");
 
 /* ---------- Responsabilités et paliers ---------- */
 const ROLES=[
-["L'enseignant",[["Choisit ses instruments d'évaluation (article 19).","La Loi sur l'instruction publique reconnaît ce droit à l'enseignant. Il s'exerce dans le cadre des normes et modalités de l'école."],["Planifie les trois sources pour une cible à la fois.","On ne triangule pas tout. Une cible bien choisie par tâche suffit."],["Explique aux élèves quelles traces servent au jugement.","Les élèves savent ce qui est observé et pourquoi. Tout ne devient pas une évaluation."],["Commence par un essai avec un seul groupe.","Un essai limité permet d'ajuster avant d'élargir à d'autres groupes."]]],
+["L'enseignant",[["Choisit ses instruments d'évaluation (article 19).","La Loi sur l'instruction publique reconnaît ce droit à l'enseignant. Il s'exerce dans le cadre des normes et modalités de l'école."],["Planifie les trois types de traces pour une cible à la fois.","On ne triangule pas tout. Une cible bien choisie par tâche suffit."],["Explique aux élèves quelles traces servent au jugement.","Les élèves savent ce qui est observé et pourquoi. Tout ne devient pas une évaluation."],["Commence par un essai avec un seul groupe.","Un essai limité permet d'ajuster avant d'élargir à d'autres groupes."]]],
 ["La direction",[["Libère les enseignants pour la formation continue lors des journées pédagogiques ou par des libérations d'équipe.","Sans libération, la formation se fait sur le temps personnel et le changement repose sur la seule bonne volonté."],["Donne ce temps libéré pour se former, créer les grilles et échanger entre collègues.","Ce temps appartient aux enseignants. Ils décident de son usage selon leurs besoins."],["Règle les questions de locaux et de matériel.","Local partagé, coin d'entretien ou appareils : ces obstacles ne relèvent pas de l'enseignant."],["Reconnaît le droit à l'essai et à l'erreur.","Un premier essai imparfait est normal. Il ne doit pas se retourner contre l'enseignant."],["Porte la communication aux parents avec l'enseignant.","Expliquer aux familles comment le jugement est porté est une responsabilité de l'école."]]],
 ["Le conseiller pédagogique",[["Accompagne en classe sur demande.","L'accompagnement répond à une demande de l'enseignant. Ce n'est pas une supervision."],["Forme aux outils de consignation approuvés.","La formation porte sur des outils simples et autorisés par le centre de services scolaire."],["Fait le lien avec les programmes et les cadres d'évaluation.","Il aide à relier chaque cible aux critères des cadres d'évaluation."],["Offre de la formation continue en univers social.","Une formation ancrée dans la géographie et l'histoire du 1er cycle plutôt qu'une formation générale."]]]
 ];
@@ -560,14 +560,14 @@ const PAL=[
 ["Repères de départ","l'enseignant avec le conseiller pédagogique","dès maintenant","L'enseignant clarifie ses cibles et les mots qu'il emploie. Le conseiller pédagogique aide à relier ces cibles aux cadres d'évaluation."],
 ["Posture professionnelle","l'enseignant avec l'appui de la direction","avant la première tâche observée","La gestion de classe est stable et l'enseignant a confiance en son jugement. La direction reconnaît le droit à l'essai."],
 ["Conditions de soutien","la direction et le conseiller pédagogique","avant de consigner pour un groupe complet","Temps libéré, lieux, matériel et accompagnement sont en place. Ce palier ne repose pas sur l'enseignant."],
-["Première expérimentation","l'enseignant appuyé par la direction et le conseiller pédagogique","lorsque les trois premiers paliers sont en place","Un essai avec une source, une cible et un groupe. On ajuste avant d'aller plus loin."]
+["Première expérimentation","l'enseignant appuyé par la direction et le conseiller pédagogique","lorsque les trois premiers paliers sont en place","Un essai avec un type de traces, une cible et un groupe. On ajuste avant d'aller plus loin."]
 ];
 $("#paliers").innerHTML=PAL.map((p,i)=>`<div class="pal"><b>Palier ${i+1}</b><b>${p[0]}</b>Qui : ${p[1]}<br>Quand : ${p[2]}<details style="margin-top:8px"><summary>Ce que cela veut dire</summary><p>${p[3]}</p></details></div>`).join("");
 
 /* ---------- Navigation ---------- */
-const links=$$(".nav a"),secs=["accueil","sources","croiser","cas","responsabilites","conditions","references"].map((id)=>document.getElementById(id));
+const links=$$(".nav a"),secs=["accueil","traces","croiser","cas","responsabilites","conditions","references"].map((id)=>document.getElementById(id));
 if("IntersectionObserver" in window){
-  const io=new IntersectionObserver((es)=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach((a)=>{const m=a.getAttribute("href")==="#"+id&&(id!=="sources"||+a.dataset.src===cur);a.classList.toggle("on",m)})}},{rootMargin:"-45% 0px -50% 0px"});
+  const io=new IntersectionObserver((es)=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach((a)=>{const m=a.getAttribute("href")==="#"+id&&(id!=="traces"||+a.dataset.src===cur);a.classList.toggle("on",m)})}},{rootMargin:"-45% 0px -50% 0px"});
   secs.forEach((s)=>io.observe(s));
 }
 renderSource(0);renderPlan();renderCase(0);
