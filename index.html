@@ -12,6 +12,7 @@
 <style>
 :root{color-scheme:light;--ink:#1e2428;--mute:#3c444a;--dark:#22282d;--rule:#d4d2cc;--soft:#f4f3f0;--obs:#2f5d7c;--obs-t:#e6edf2;--con:#8c4a2f;--con-t:#f3e9e3;--pro:#4f6b3a;--pro-t:#eaf0e4}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font:17px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0}
@@ -78,10 +79,9 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .tr3>div{color:#fff;padding:16px 20px}.tr3 b{display:block;font-size:18px}
 .verd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:3px solid var(--dark);border-top:0}
 .verd>div{padding:16px 20px}.verd>div+div{border-left:1px solid var(--rule)}.verd b{display:block}
-.plan{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
-.plan label.t{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);margin-bottom:6px;cursor:pointer;min-height:44px;background:#fff}
-.plan label.t.on{background:var(--tint);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
-.plan input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--c,var(--dark))}
+.wiz label.t{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);margin-bottom:6px;cursor:pointer;min-height:44px;background:#fff}
+.wiz label.t.on{background:var(--tint);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
+.wiz input[type=checkbox]{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--c,var(--dark))}
 .plan select{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--dark);background:#fff;max-width:100%}
 .tag{display:inline-block;padding:0 8px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
 .pan{position:sticky;top:80px;border:2px solid var(--dark);padding:18px 20px;background:#fff}
@@ -95,6 +95,24 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 .pf{margin-bottom:12px}.pf label{display:block;font-weight:600;margin-bottom:4px}.pf input,.pf select{width:100%;font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--dark);background:#fff}
 .regle{border:2px solid var(--dark);padding:16px 20px;font-size:16px}
 .bareme{background:var(--soft);padding:16px 20px;font-size:16px}.bareme>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}.bareme b{white-space:nowrap}.bareme p{margin:10px 0 0;color:var(--mute)}
+.wiz{border:2px solid var(--dark);background:#fff}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--dark)}
+.wsteps li{margin:0}
+.wsteps button{width:100%;height:100%;min-height:60px;padding:8px 10px;border:0;border-right:1px solid var(--rule);border-top:6px solid var(--c,var(--dark));background:var(--soft);text-align:left;display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;line-height:1.2}
+.wsteps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--dark)}
+.wsteps button[aria-current=step]{background:#fff;font-weight:700}
+.wsteps button[aria-current=step] b{background:var(--c,var(--dark));color:#fff;border-color:var(--c,var(--dark))}
+.wtally{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:10px clamp(16px,3vw,28px);border-bottom:1px solid var(--rule);font-size:15px}
+.wbody{padding:20px clamp(16px,3vw,28px)}
+.wstep h4{font:700 22px "Source Serif 4",Georgia,serif;margin-bottom:10px}
+.wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.wlist label.t{margin:0}
+.wnav{display:flex;justify-content:space-between;gap:12px;padding:0 clamp(16px,3vw,28px) 20px}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--dark)}.btn[disabled]{opacity:.4;cursor:default}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.pcol{background:var(--tint);border-top:8px solid var(--c);padding:14px 16px;font-size:16px}.pcol>b{display:block;color:var(--c);font-size:18px;margin-bottom:6px}
+.pcol.vide{background:#fff;border:2px dashed #a9a69e;border-top:8px solid var(--c)}.pcol p{margin:0}
+.lien{border:0;background:none;padding:0;text-decoration:underline;font-weight:600}
+@media(max-width:860px){.wlist,.pcols{grid-template-columns:1fr}.wsteps span{display:none}.wsteps button{justify-content:center}}
 /* cas */
 #cas{background:var(--soft)}
 .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -213,24 +231,26 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 </div>
 
 <h3 class="h3" id="planificateur">Planifier ses trois traces pour une cible</h3>
-<p class="lede">Écrivez la cible, choisissez l'opération intellectuelle à observer puis les traces qui permettront de la voir sous trois angles. Le plan reste dans ce navigateur et se copie en un clic.</p>
-<div class="plan">
-<div>
+<p class="lede">Avancez une étape à la fois : la cible, puis chaque source de traces, puis votre portrait. Le plan reste dans ce navigateur et se copie en un clic.</p>
+<div class="wiz">
+<ol class="wsteps" id="wSteps"></ol>
+<p class="wtally" id="wTally" aria-live="polite"></p>
+<div class="wbody">
+<div class="wstep" data-step="0">
+<h4>Étape 1 · La cible</h4>
 <div class="pf"><label for="pDisc">Discipline</label><select id="pDisc"></select></div>
 <div class="pf"><label for="pCible">Cible d'apprentissage</label><input id="pCible" type="text" maxlength="160" placeholder="Exemple : expliquer les causes de la Révolution américaine"></div>
 <div class="pf"><label for="pOi">Opération intellectuelle observée</label><select id="pOi"></select></div>
-<p style="margin:0 0 16px"><b>Critère du cadre d'évaluation :</b> utilisation appropriée de connaissances</p>
-<div id="pTraces"></div>
+<p style="margin:0"><b>Critère du cadre d'évaluation :</b> utilisation appropriée de connaissances</p>
 </div>
-<aside class="pan" aria-live="polite">
-<h4>Portrait de la collecte</h4>
-<div id="pMeter"></div>
-<p id="pVerdict" style="font:700 20px 'Source Serif 4',Georgia,serif;margin:10px 0 6px"></p>
-<p id="pConseil"></p>
-<button class="btn" id="pCopy">Copier le plan</button>
-<button class="btn" id="pReset" style="background:#fff;color:var(--ink);border:1px solid var(--dark)">Réinitialiser</button>
-<p id="pMsg" style="font-size:15px;color:var(--mute);min-height:1.5em;margin:8px 0 0"></p>
-</aside>
+<div class="wstep" data-step="1"><h4>Étape 2 · Les observations</h4><p>Que pourrez-vous voir l'élève faire? Cochez ce qui est réaliste pour cette tâche.</p><div class="wlist" id="pT0"></div></div>
+<div class="wstep" data-step="2"><h4>Étape 3 · Les conversations</h4><p>Que pourra-t-il vous expliquer? Cochez ce qui est réaliste pour cette tâche.</p><div class="wlist" id="pT1"></div></div>
+<div class="wstep" data-step="3"><h4>Étape 4 · Les productions</h4><p>Que pourra-t-il réaliser? Cochez ce qui est réaliste pour cette tâche.</p><div class="wlist" id="pT2"></div></div>
+<div class="wstep" data-step="4"><h4>Étape 5 · Votre portrait</h4><div id="pPortrait"></div>
+<p style="margin:16px 0 0"><button class="btn" id="pCopy">Copier le plan</button> <button class="btn alt" id="pReset">Recommencer</button></p>
+<p id="pMsg" style="font-size:15px;color:var(--mute);min-height:1.5em;margin:8px 0 0"></p></div>
+</div>
+<div class="wnav"><button class="btn alt" id="wPrev">← Précédent</button><button class="btn" id="wNext"></button></div>
 </div>
 
 <h3 class="h3" id="pourcentage">Du niveau d'atteinte au résultat en pourcentage</h3>
@@ -427,29 +447,50 @@ const TR=[
 [0,"Grille d'observation à un seul élément observable"],[0,"Liste de vérification remplie en circulant"],[0,"Fiche anecdotique"],[0,"Observation de la lecture d'une carte ou d'un document"],[0,"Observation de la prise de notes ou des annotations"],[0,"Observation d'un travail d'équipe"],[0,"Observation de la démarche de recherche"],[0,"Observation d'une construction (maquette ou Minecraft Éducation)"],[0,"Photo d'un travail en cours"],[0,"Observation pendant la récupération"],
 [1,"Entretien individuel de trois minutes"],[1,"Question éclair pendant le travail"],[1,"Discussion en sous-groupe avec l'enseignant"],[1,"Discussion historique avec le jeu de cartes du RÉCIT"],[1,"Débat ou cercle de discussion en grand groupe"],[1,"Justification orale d'un choix de document"],[1,"Explication à un pair"],[1,"Autoévaluation commentée avec l'enseignant"],[1,"Entretien à partir du portfolio"],[1,"Réponse orale enregistrée par l'élève"],
 [2,"Billet de sortie"],[2,"Organisateur graphique ou tableau"],[2,"Ligne du temps"],[2,"Croquis cartographique ou carte annotée"],[2,"Réponse courte à partir de documents"],[2,"Texte explicatif ou comparaison écrite"],[2,"Production multimodale (balado, vidéo ou publication)"],[2,"Maquette ou construction"],[2,"Cahier de l'élève ou carnet de traces"],[2,"Épreuve témoin en classe"],[2,"Examen écrit"]];
+const esc=(t)=>String(t).replace(/[&<>"']/g,(ch)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const STEPS=["La cible","Les observations","Les conversations","Les productions","Votre portrait"];
 const vide=()=>({d:"geo",c:"",o:0,t:[]});
 let plan=store.get("ea-plan2",null);if(!plan||!Array.isArray(plan.t)||!OI[plan.d])plan=vide();
+let step=0;
 $("#pDisc").innerHTML=DISC.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
-$("#pTraces").innerHTML=[0,1,2].map((s)=>`<h4 style="margin:14px 0 6px;color:${SRC[s][1]}">${SRC[s][0]}s</h4>`+TR.map(([k,t],i)=>k===s?`<label class="t" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")).join("");
+[0,1,2].forEach((s)=>{$("#pT"+s).innerHTML=TR.map(([k,t],i)=>k===s?`<label class="t" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`:"").join("")});
+function bilan(cnt){
+  const k=cnt.filter(Boolean).length,tot=plan.t.length;
+  if(!tot)return["Aucune trace choisie","Commencez par une source que vous maîtrisez déjà puis ajoutez-en une autre."];
+  if(k<3){const miss=SRC.filter((_,i)=>!cnt[i]).map((x)=>x[0].toLowerCase()+"s").join(" et ");return[k===1?"Une seule source":"Deux sources sur trois",`Ajoutez des ${miss} pour confirmer ou nuancer ce que les autres traces montrent.`]}
+  if(tot>6)return["Triangulé mais lourd","Avec 150 à 180 élèves, visez la suffisance. Retirez les traces qui n'apportent rien de neuf sur la cible."];
+  return["Triangulation solide","Trois angles sur une même cible. Prévoyez qui sera observé et qui aura un entretien : pas tous les élèves à chaque tâche."];
+}
 function renderPlan(){
-  $("#pDisc").value=plan.d;$("#pCible").value=plan.c;
+  $("#pDisc").value=plan.d;if($("#pCible").value!==plan.c)$("#pCible").value=plan.c;
   $("#pOi").innerHTML=OI[plan.d].map((x,i)=>`<option value="${i}">${x}</option>`).join("");
   if(plan.o>=OI[plan.d].length)plan.o=0;$("#pOi").value=plan.o;
-  $$("#pTraces input").forEach((c)=>{c.checked=plan.t.includes(+c.dataset.i);c.closest("label").classList.toggle("on",c.checked)});
+  $$(".wlist input").forEach((c)=>{c.checked=plan.t.includes(+c.dataset.i);c.closest("label").classList.toggle("on",c.checked)});
   const cnt=[0,0,0];plan.t.forEach((i)=>cnt[TR[i][0]]++);
-  $("#pMeter").innerHTML=cnt.map((c,i)=>`<div class="mrow" style="--c:${SRC[i][1]}"><span>${SRC[i][0]}s</span><span class="bar"><i style="width:${Math.min(c,3)/3*100}%"></i></span><b>${c}</b></div>`).join("");
-  const k=cnt.filter(Boolean).length,tot=plan.t.length;let v,c;
-  if(!tot){v="Aucune trace choisie";c="Commencez par une source que vous maîtrisez déjà puis ajoutez-en une autre."}
-  else if(k<3){const miss=SRC.filter((_,i)=>!cnt[i]).map((x)=>x[0].toLowerCase()+"s").join(" et ");v=k===1?"Une seule source":"Deux sources sur trois";c=`Ajoutez des ${miss} pour confirmer ou nuancer ce que les autres traces montrent.`}
-  else if(tot>6){v="Triangulé mais lourd";c="Avec 150 à 180 élèves, visez la suffisance. Retirez les traces qui n'apportent rien de neuf sur la cible."}
-  else{v="Triangulation solide";c="Trois angles sur une même cible. Prévoyez qui sera observé et qui aura un entretien : pas tous les élèves à chaque tâche."}
-  $("#pVerdict").textContent=v;$("#pConseil").textContent=c;store.set("ea-plan2",plan);
+  $("#wSteps").innerHTML=STEPS.map((n,i)=>`<li><button data-step="${i}" aria-current="${i===step?"step":"false"}"${i>=1&&i<=3?` style="--c:${SRC[i-1][1]}"`:""}><b>${i+1}</b><span>${n}</span></button></li>`).join("");
+  $("#wTally").innerHTML="<b>Votre collecte :</b>"+[0,1,2].map((i)=>`<span class="tag" style="background:${SRC[i][1]}">${SRC[i][0]}s : ${cnt[i]}</span>`).join("");
+  $$(".wstep").forEach((d)=>{d.hidden=+d.dataset.step!==step});
+  $("#wPrev").disabled=step===0;
+  $("#wNext").hidden=step===4;$("#wNext").textContent=step<4?`Suivant : ${STEPS[step+1].toLowerCase()} →`:"";
+  const [v,c]=bilan(cnt);
+  $("#pPortrait").innerHTML=`<p style="margin:0 0 2px"><b>Discipline :</b> ${DISC.find((x)=>x[0]===plan.d)[1]}</p>
+<p style="margin:0 0 2px"><b>Cible d'apprentissage :</b> ${plan.c.trim()?esc(plan.c):`<button class="lien" data-step="0">à écrire à l'étape 1</button>`}</p>
+<p style="margin:0 0 2px"><b>Critère du cadre d'évaluation :</b> utilisation appropriée de connaissances</p>
+<p style="margin:0"><b>Opération intellectuelle observée :</b> ${OI[plan.d][plan.o].toLowerCase()}</p>
+<div class="pcols">${[0,1,2].map((s)=>{const l=plan.t.filter((i)=>TR[i][0]===s);return `<div class="pcol${l.length?"":" vide"}" style="--c:${SRC[s][1]};--tint:${SRC[s][2]}"><b>${SRC[s][0]}s : ${l.length}</b>${l.length?`<ul>${l.map((i)=>`<li>${TR[i][1]}</li>`).join("")}</ul>`:`<p>Aucune trace choisie. <button class="lien" data-step="${s+1}">En ajouter</button></p>`}</div>`}).join("")}</div>
+<p style="font:700 22px 'Source Serif 4',Georgia,serif;margin:0 0 4px">${v}</p><p style="margin:0">${c}</p>`;
+  store.set("ea-plan2",plan);
 }
-$("#pTraces").addEventListener("change",(e)=>{const i=+e.target.dataset.i;plan.t=e.target.checked?[...plan.t,i]:plan.t.filter((x)=>x!==i);renderPlan()});
-$("#pDisc").addEventListener("change",(e)=>{plan.d=e.target.value;plan.o=0;renderPlan()});
-$("#pOi").addEventListener("change",(e)=>{plan.o=+e.target.value;store.set("ea-plan2",plan)});
+const go=(n)=>{step=Math.max(0,Math.min(4,n));$("#pMsg").textContent="";renderPlan();$(".wiz").scrollIntoView({block:"nearest"})};
+$(".wiz").addEventListener("click",(e)=>{const b=e.target.closest("[data-step]");if(b&&b.tagName==="BUTTON"){go(+b.dataset.step);return}
+  if(e.target.closest("#wPrev"))go(step-1);else if(e.target.closest("#wNext"))go(step+1)});
+$(".wbody").addEventListener("change",(e)=>{const t=e.target;
+  if(t.matches(".wlist input")){const i=+t.dataset.i;plan.t=t.checked?[...plan.t,i]:plan.t.filter((x)=>x!==i)}
+  else if(t.id==="pDisc"){plan.d=t.value;plan.o=0}
+  else if(t.id==="pOi"){plan.o=+t.value}
+  renderPlan()});
 $("#pCible").addEventListener("input",(e)=>{plan.c=e.target.value;store.set("ea-plan2",plan)});
-$("#pReset").addEventListener("click",()=>{plan=vide();$("#pMsg").textContent="";renderPlan()});
+$("#pReset").addEventListener("click",()=>{plan=vide();go(0)});
 $("#pCopy").addEventListener("click",async()=>{
   const txt=`Plan de triangulation\nDiscipline : ${DISC.find((x)=>x[0]===plan.d)[1]}\nCible d'apprentissage : ${plan.c||"(à écrire)"}\nCritère du cadre d'évaluation : utilisation appropriée de connaissances\nOpération intellectuelle observée : ${OI[plan.d][plan.o]}\n`+SRC.map((s,k)=>`${s[0]}s :\n`+(plan.t.filter((i)=>TR[i][0]===k).map((i)=>`- ${TR[i][1]}`).join("\n")||"- (à prévoir)")).join("\n");
   try{await navigator.clipboard.writeText(txt);$("#pMsg").textContent="Plan copié dans le presse-papiers."}catch(e){$("#pMsg").textContent="La copie a été refusée par le navigateur."}
