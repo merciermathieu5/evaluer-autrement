@@ -42,6 +42,12 @@ summary{cursor:pointer;font-weight:600}details p{margin:6px 0 4px;color:var(--mu
 @media(max-width:860px){.g3,.g4{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+/* accordeon */
+.js main>section:not(.hero)>.body{display:none}
+.js main>section.open>.body{display:block}
+.js main .strip{cursor:pointer;border-bottom:2px solid #fff}
+.js main .strip .wrap::after{content:"+";font:700 30px/1 "Source Sans 3",sans-serif}
+.js main section.open .strip .wrap::after{content:"\2212"}
 /* entete */
 .top{background:#fff;border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:flex-end;justify-content:space-between}
@@ -357,6 +363,7 @@ footer b{display:block;font:700 20px "Source Serif 4",Georgia,serif}
 
 <script>
 {
+document.documentElement.classList.add("js");
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const li=(a)=>a.map((x)=>`<li><details><summary>${x[0]}</summary><p>${x[1]}</p></details></li>`).join("");
@@ -570,8 +577,23 @@ if("IntersectionObserver" in window){
   const io=new IntersectionObserver((es)=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach((a)=>{const m=a.getAttribute("href")==="#"+id&&(id!=="traces"||+a.dataset.src===cur);a.classList.toggle("on",m)})}},{rootMargin:"-45% 0px -50% 0px"});
   secs.forEach((s)=>io.observe(s));
 }
+/* ---------- Accordéon ---------- */
+const ACC=["traces","croiser","cas","responsabilites","conditions","references"];
+const sec=(k)=>document.getElementById(k);
+ACC.forEach((k)=>{const st=sec(k).querySelector(".strip");st.setAttribute("role","button");st.tabIndex=0;st.setAttribute("aria-expanded","false")});
+function setOpen(id){ACC.forEach((k)=>{const o=k===id;sec(k).classList.toggle("open",o);sec(k).querySelector(".strip").setAttribute("aria-expanded",o)})}
+function toggleStrip(st){const s=st.parentElement,o=!s.classList.contains("open");setOpen(o?s.id:null);if(o)s.scrollIntoView()}
+function openFor(el){const host=el&&el.closest("main > section");if(host&&ACC.includes(host.id)){setOpen(host.id);return true}return false}
+document.addEventListener("click",(e)=>{
+  const st=e.target.closest("main .strip");
+  if(st&&!e.target.closest("button,a")){toggleStrip(st);return}
+  if(e.target.closest("[data-src]")){setOpen("traces");return}
+  if(e.target.closest("[data-fiche]")){setOpen("conditions");return}
+  const a=e.target.closest('a[href^="#"]');if(a)openFor(document.getElementById(a.getAttribute("href").slice(1)));
+},true);
+document.addEventListener("keydown",(e)=>{const st=e.target.closest&&e.target.closest("main .strip");if(st&&e.target===st&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleStrip(st)}});
 renderSource(0);renderPlan();renderCase(0);
-const h=location.hash;if(h.startsWith("#fiche-")){const d=document.getElementById(h.slice(1));if(d)d.open=true}
+const h=location.hash;if(h.length>1){const t=document.getElementById(h.slice(1));if(t){if(t.matches("details"))t.open=true;if(openFor(t))t.scrollIntoView()}}
 }
 </script>
 </body>
